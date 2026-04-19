@@ -1,0 +1,30 @@
+.shell {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg-page);
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin-left: var(--sidebar-width);
+  transition: margin-left var(--t-slow);
+}
+
+.shell[data-collapsed='true'] .main {
+  margin-left: var(--sidebar-collapsed-width);
+}
+
+.content {
+  flex: 1;
+  padding: var(--page-padding);
+  padding-top: calc(var(--topbar-height) + var(--page-padding));
+  max-width: 1600px;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .main { margin-left: 0; }
+}

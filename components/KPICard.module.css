@@ -1,0 +1,83 @@
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  position: relative;
+  overflow: hidden;
+  transition: all var(--t-base);
+  cursor: default;
+}
+.card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 1px;
+  opacity: 0;
+  transition: opacity var(--t-base);
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-default);
+}
+.card:hover::after { opacity: 1; }
+
+/* Color variants */
+.amber .iconWrap { background: var(--accent-bg);      color: var(--accent); }
+.amber::after    { background: var(--accent); }
+.blue  .iconWrap { background: var(--status-info-bg);   color: var(--status-info); }
+.blue::after     { background: var(--status-info); }
+.green .iconWrap { background: var(--status-success-bg); color: var(--status-success); }
+.green::after    { background: var(--status-success); }
+.purple.iconWrap { background: var(--status-purple-bg);  color: var(--status-purple); }
+.purple::after   { background: var(--status-purple); }
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.iconWrap {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 600;
+}
+.trendUp   { background: var(--status-success-bg); color: var(--status-success); }
+.trendDown { background: var(--status-danger-bg);  color: var(--status-danger); }
+
+.body { }
+.value {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.title {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.subtitle {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}

@@ -1,0 +1,88 @@
+.form { display: flex; flex-direction: column; gap: 14px; }
+.sectionTitle { font-size: 13px; font-weight: 700; color: var(--text-secondary); }
+
+.error {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 14px;
+  background: var(--status-danger-bg);
+  border: 1px solid rgba(239,68,68,0.25);
+  border-radius: var(--radius-md);
+  color: var(--status-danger); font-size: 12px;
+}
+
+.table {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.row {
+  display: grid;
+  grid-template-columns: 1fr 70px 120px 90px;
+  gap: 0;
+  align-items: center;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.row:last-child { border-bottom: none; }
+.row[data-header="true"] {
+  background: var(--surface-2);
+  padding: 8px 12px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.row:not([data-header="true"]) { padding: 0; }
+
+.productName {
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  border-right: 1px solid var(--border-subtle);
+}
+.qty {
+  padding: 10px 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-align: center;
+  border-right: 1px solid var(--border-subtle);
+}
+.priceInputWrap {
+  position: relative;
+  border-right: 1px solid var(--border-subtle);
+}
+.rupee {
+  position: absolute; left: 10px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px; color: var(--text-muted);
+  pointer-events: none;
+}
+.priceInput {
+  border-radius: 0; border: none;
+  background: none; box-shadow: none !important;
+  padding-left: 24px; font-size: 12px;
+  width: 100%;
+}
+.priceInput:focus { outline: none; background: var(--surface-2); }
+
+.rowTotal {
+  padding: 10px 12px;
+  font-size: 12px; font-weight: 600;
+  color: var(--accent); text-align: right;
+}
+
+.totalRow {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px;
+  background: var(--accent-bg-md);
+  border: 1px solid rgba(245,158,11,0.2);
+  border-radius: var(--radius-md);
+}
+.totalLabel  { font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+.totalAmount { font-size: 18px; font-weight: 800; color: var(--accent); }
+
+.textarea { resize: vertical; min-height: 70px; line-height: 1.6; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin 0.8s linear infinite; }

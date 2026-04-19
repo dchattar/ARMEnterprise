@@ -1,0 +1,84 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.pageHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.kpiGrid { /* inherits grid-4 from globals */ }
+
+/* Two-column content layout */
+.contentGrid {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 20px;
+}
+.ordersCol { min-width: 0; }
+.chartCol  { min-width: 0; }
+
+/* Stats row */
+.statsRow { /* inherits grid-3 */ margin-top: 0; }
+
+/* Breakdown */
+.breakdownList { display: flex; flex-direction: column; gap: 10px; }
+.breakdownItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.breakdownDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.breakdownLabel { flex: 1; font-size: 13px; color: var(--text-secondary); }
+.breakdownVal   { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+
+/* Pipeline */
+.pipelineList { display: flex; flex-direction: column; gap: 14px; }
+.pipelineItem {}
+.pipelineHeader {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+.pipelineCount { font-weight: 600; color: var(--text-primary); }
+.pipelineBar {
+  height: 4px;
+  background: var(--surface-3);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+.pipelineFill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: var(--radius-full);
+  transition: width 0.8s ease;
+}
+
+/* Payment summary */
+.payList { display: flex; flex-direction: column; gap: 14px; }
+.payItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: var(--surface-2);
+  border-radius: var(--radius-md);
+}
+.payLabel { font-size: 12px; color: var(--text-muted); }
+.payValue  { font-size: 14px; font-weight: 700; }
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .contentGrid { grid-template-columns: 1fr; }
+  .chartCol    { min-height: 320px; }
+}

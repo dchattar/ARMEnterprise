@@ -1,0 +1,107 @@
+.card {
+  background: var(--surface-1);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid;
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: all var(--t-base);
+}
+.card:hover {
+  border-color: var(--border-default);
+  border-left-color: inherit;
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+
+/* Top row */
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.rfqInfo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rfqNumber {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.viewBtn {
+  gap: 4px;
+  color: var(--text-muted);
+}
+
+/* Buyer */
+.buyerRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.avatarSmall {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--surface-3);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+.buyerName    { font-size: 13px; font-weight: 600; color: var(--text-primary); line-height: 1.2; }
+.buyerCompany { font-size: 11px; color: var(--text-muted); }
+
+/* Items */
+.itemsRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.itemTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.itemTag {
+  font-size: 11px;
+  padding: 2px 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 180px;
+}
+.itemMore {
+  font-size: 11px;
+  padding: 2px 8px;
+  background: var(--surface-2);
+  border-radius: var(--radius-full);
+  color: var(--text-muted);
+}
+
+/* Footer */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+.date {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.validUntil { font-size: 11px; font-weight: 500; }
